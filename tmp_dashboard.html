@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fleet Control | VandiPilot Dashboard</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Plus Jakarta Sans & Inter Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#45464d",
+                      "primary": "#000000",
+                      "on-tertiary-fixed-variant": "#574425",
+                      "outline-variant": "#c6c6cd",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#191c1e",
+                      "secondary": "#006b5f",
+                      "inverse-surface": "#2d3133",
+                      "on-primary-container": "#7c839b",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "surface-tint": "#565e74",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#6df5e1",
+                      "tertiary-fixed-dim": "#dec29a",
+                      "tertiary-fixed": "#fcdeb5",
+                      "surface-dim": "#d8dadc",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#bec6e0",
+                      "surface-container": "#eceef0",
+                      "secondary-fixed": "#71f8e4",
+                      "background": "#f7f9fb",
+                      "secondary-fixed-dim": "#4fdbc8",
+                      "surface": "#f7f9fb",
+                      "on-primary-fixed": "#131b2e",
+                      "on-error-container": "#93000a",
+                      "tertiary-container": "#271901",
+                      "surface-variant": "#e0e3e5",
+                      "on-surface": "#191c1e",
+                      "primary-fixed": "#dae2fd",
+                      "surface-container-high": "#e6e8ea",
+                      "primary-fixed-dim": "#bec6e0",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#f7f9fb",
+                      "on-tertiary-container": "#98805d",
+                      "on-secondary-container": "#006f64",
+                      "primary-container": "#131b2e",
+                      "on-tertiary-fixed": "#271901",
+                      "on-secondary-fixed-variant": "#005048",
+                      "inverse-on-surface": "#eff1f3",
+                      "tertiary": "#000000",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f2f4f6",
+                      "surface-container-highest": "#e0e3e5",
+                      "outline": "#76777d",
+                      "on-secondary-fixed": "#00201c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "2xl": "1.5rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "body": ["Plus Jakarta Sans"],
+                      "label": ["Inter"]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .label-text { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f7f9fb]/80 dark:bg-slate-950/80 backdrop-blur-xl flex items-center justify-between px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-secondary-fixed">
+<img alt="Driver profile" data-alt="Close-up professional headshot of a smiling man in a smart casual outfit, soft studio lighting, professional executive appearance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDRZWgBiJEl-x7HzMPtWqBnrJHF5aqbaosV69bgfGvdfnlh_wEgdIMMAVX96Bjqo5a4ZO1j0M4eujJaQJd1G_g16a9m2QK8-2YUn4iPUK1OlmjVBTat3Gf-0oNBkR4-IlfGwMjX1VJpcYlU0H6duRPQPtcYc1JlBZ7FFWuKWg2FNFukRZqgfeIIJaYcqMBSZeO9MAmSkewfygqFQpgkKVEaI-DNEyUNsZaRoxeb2pECh_E7K2feqWdsquGmBSe1gqdHEmjs4CwK8sn"/>
+</div>
+<span class="text-xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">Fleet Control</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-transform duration-200 active:scale-95">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-50">search</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-7xl mx-auto">
+<!-- Search & Filter Section -->
+<section class="mb-8 space-y-6">
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">search</span>
+</div>
+<input class="w-full pl-12 pr-6 py-4 bg-surface-container-lowest rounded-2xl shadow-sm focus:ring-2 focus:ring-secondary-fixed border-none text-on-surface placeholder:text-outline transition-all duration-300" placeholder="Search trips by customer name..." type="text"/>
+</div>
+<!-- Date Selector (Horizontal Strip) -->
+<div class="flex items-center gap-4 overflow-x-auto pb-2 scrollbar-hide">
+<button class="flex flex-col items-center justify-center min-w-[72px] h-20 rounded-2xl bg-primary-container text-on-primary shadow-lg ring-1 ring-primary/10">
+<span class="text-[10px] font-bold label-text uppercase tracking-widest opacity-70">Today</span>
+<span class="text-xl font-bold">24</span>
+</button>
+<button class="flex flex-col items-center justify-center min-w-[72px] h-20 rounded-2xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors border border-transparent">
+<span class="text-[10px] font-bold label-text uppercase tracking-widest opacity-60">Mon</span>
+<span class="text-xl font-bold">25</span>
+</button>
+<button class="flex flex-col items-center justify-center min-w-[72px] h-20 rounded-2xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="text-[10px] font-bold label-text uppercase tracking-widest opacity-60">Tue</span>
+<span class="text-xl font-bold">26</span>
+</button>
+<button class="flex flex-col items-center justify-center min-w-[72px] h-20 rounded-2xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="text-[10px] font-bold label-text uppercase tracking-widest opacity-60">Wed</span>
+<span class="text-xl font-bold">27</span>
+</button>
+<button class="flex flex-col items-center justify-center min-w-[72px] h-20 rounded-2xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="text-[10px] font-bold label-text uppercase tracking-widest opacity-60">Thu</span>
+<span class="text-xl font-bold">28</span>
+</button>
+<div class="ml-auto pl-4">
+<button class="w-12 h-12 flex items-center justify-center rounded-xl bg-surface-container-low text-on-surface">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Metric Cards Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="bg-surface-container-lowest rounded-2xl p-6 relative overflow-hidden group shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary-fixed"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] font-bold label-text uppercase tracking-widest text-on-surface-variant mb-1">Today's Trips</p>
+<h2 class="text-4xl font-extrabold tracking-tight text-on-primary-fixed">42</h2>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-20 text-4xl">local_shipping</span>
+</div>
+<div class="mt-4 flex items-center gap-1 text-secondary text-xs font-semibold">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+12% from yesterday</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-6 relative overflow-hidden group shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-error"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] font-bold label-text uppercase tracking-widest text-on-surface-variant mb-1">Pending</p>
+<h2 class="text-4xl font-extrabold tracking-tight text-on-primary-fixed">08</h2>
+</div>
+<span class="material-symbols-outlined text-error opacity-20 text-4xl">pending_actions</span>
+</div>
+<div class="mt-4 flex items-center gap-1 text-on-surface-variant text-xs font-semibold">
+<span>4 requiring immediate action</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-6 relative overflow-hidden group shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] font-bold label-text uppercase tracking-widest text-on-surface-variant mb-1">Available Drivers</p>
+<h2 class="text-4xl font-extrabold tracking-tight text-on-primary-fixed">15</h2>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-20 text-4xl">person_check</span>
+</div>
+<div class="mt-4 flex items-center gap-1 text-on-surface-variant text-xs font-semibold">
+<span>Fleet at 82% capacity</span>
+</div>
+</div>
+</section>
+<!-- Upcoming Trips List -->
+<section class="mb-20">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-1.5xl font-bold text-on-primary-fixed">Upcoming Trips</h3>
+<button class="text-sm font-semibold text-secondary hover:underline">View all</button>
+</div>
+<div class="space-y-4">
+<!-- Trip Card 1 -->
+<div class="bg-surface-container-low rounded-2xl p-6 transition-all duration-300 hover:bg-surface-container hover:translate-y-[-2px]">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-3xl">account_circle</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface">Eleanor Fant</h4>
+<div class="flex items-center gap-2 text-on-surface-variant text-sm mt-1">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span>Pickup at 14:30 PM</span>
+</div>
+</div>
+</div>
+<div class="flex flex-1 items-center justify-center px-4">
+<div class="flex items-center gap-3 w-full max-w-md">
+<div class="flex flex-col items-center">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary"></div>
+<div class="w-px h-6 border-l border-dashed border-outline"></div>
+<div class="w-2.5 h-2.5 rounded-full border-2 border-secondary"></div>
+</div>
+<div class="flex-1 space-y-1">
+<p class="text-xs font-bold label-text text-on-surface truncate">Airport Terminal 3</p>
+<p class="text-xs font-bold label-text text-on-surface-variant truncate">Grand Hyatt Regency, Downtown</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-8">
+<div class="text-right">
+<p class="text-[10px] font-bold label-text uppercase tracking-widest text-on-surface-variant">Distance</p>
+<p class="text-lg font-bold">12.4 km</p>
+</div>
+<span class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold label-text uppercase tracking-widest">
+                                Confirmed
+                            </span>
+</div>
+</div>
+</div>
+<!-- Trip Card 2 -->
+<div class="bg-surface-container-low rounded-2xl p-6 transition-all duration-300 hover:bg-surface-container hover:translate-y-[-2px]">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-3xl">account_circle</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface">Marcus Holloway</h4>
+<div class="flex items-center gap-2 text-on-surface-variant text-sm mt-1">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span>Pickup at 16:15 PM</span>
+</div>
+</div>
+</div>
+<div class="flex flex-1 items-center justify-center px-4">
+<div class="flex items-center gap-3 w-full max-w-md">
+<div class="flex flex-col items-center">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary"></div>
+<div class="w-px h-6 border-l border-dashed border-outline"></div>
+<div class="w-2.5 h-2.5 rounded-full border-2 border-secondary"></div>
+</div>
+<div class="flex-1 space-y-1">
+<p class="text-xs font-bold label-text text-on-surface truncate">Tech District Hub</p>
+<p class="text-xs font-bold label-text text-on-surface-variant truncate">North Station Exchange</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-8">
+<div class="text-right">
+<p class="text-[10px] font-bold label-text uppercase tracking-widest text-on-surface-variant">Distance</p>
+<p class="text-lg font-bold">5.8 km</p>
+</div>
+<span class="px-4 py-1.5 rounded-full bg-error-container text-on-error-container text-[10px] font-bold label-text uppercase tracking-widest">
+                                Urgent
+                            </span>
+</div>
+</div>
+</div>
+<!-- Trip Card 3 -->
+<div class="bg-surface-container-low rounded-2xl p-6 transition-all duration-300 hover:bg-surface-container hover:translate-y-[-2px]">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-3xl">account_circle</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface">Sarah Jenkins</h4>
+<div class="flex items-center gap-2 text-on-surface-variant text-sm mt-1">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span>Pickup at 17:00 PM</span>
+</div>
+</div>
+</div>
+<div class="flex flex-1 items-center justify-center px-4">
+<div class="flex items-center gap-3 w-full max-w-md">
+<div class="flex flex-col items-center">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary"></div>
+<div class="w-px h-6 border-l border-dashed border-outline"></div>
+<div class="w-2.5 h-2.5 rounded-full border-2 border-secondary"></div>
+</div>
+<div class="flex-1 space-y-1">
+<p class="text-xs font-bold label-text text-on-surface truncate">Westside Plaza</p>
+<p class="text-xs font-bold label-text text-on-surface-variant truncate">South Industrial Park</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-8">
+<div class="text-right">
+<p class="text-[10px] font-bold label-text uppercase tracking-widest text-on-surface-variant">Distance</p>
+<p class="text-lg font-bold">21.0 km</p>
+</div>
+<span class="px-4 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-[10px] font-bold label-text uppercase tracking-widest">
+                                Pending
+                            </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-28 right-8 w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center shadow-[0_12px_24px_rgba(0,107,95,0.3)] hover:scale-105 active:scale-95 transition-all duration-300 z-50">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-6 left-0 right-0 z-50 flex justify-around items-center px-4 py-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl w-[90%] max-w-md mx-auto rounded-[2rem] shadow-[0_8px_24px_rgba(15,23,42,0.06)]"><!-- Fleet (Active) -->
+<a class="flex flex-col items-center justify-center text-slate-900 dark:text-teal-400 after:content-[''] after:w-1 after:h-1 after:bg-teal-400 after:rounded-full after:mt-1 scale-110 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[10px] font-semibold mt-1">Fleet</span>
+</a>
+<!-- Bookings -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[10px] font-semibold mt-1">Bookings</span>
+</a>
+<!-- Drivers -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[10px] font-semibold mt-1">Drivers</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] uppercase tracking-widest text-[10px] font-semibold mt-1">Profile</span>
+</a></nav>
+</body></html>
