@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../theme/app_colors.dart';
 import '../widgets/driver_card.dart';
 
@@ -64,7 +65,7 @@ class DriversManagementScreen extends StatelessWidget {
     return Scaffold(
       body: ListView(
         padding: EdgeInsets.only(
-          top: MediaQuery.of(context).padding.top + kToolbarHeight + 20,
+          top: MediaQuery.of(context).padding.top + 20,
           left: 24,
           right: 24,
           bottom: 120, // space for bottom nav
@@ -84,7 +85,8 @@ class DriversManagementScreen extends StatelessWidget {
                   Text(
                     '8 Drivers currently active across regions',
                     style: theme.textTheme.labelMedium?.copyWith(
-                      color: AppColors.onPrimaryContainer, // Not exact but close
+                      color:
+                          AppColors.onPrimaryContainer, // Not exact but close
                     ),
                   ),
                 ],
@@ -124,33 +126,44 @@ class DriversManagementScreen extends StatelessWidget {
                 Switch(
                   value: true,
                   onChanged: (val) {},
-                  activeColor: AppColors.onPrimary,
+                  activeThumbColor: AppColors.onPrimary,
                   activeTrackColor: AppColors.secondary,
                 ),
               ],
             ),
           ),
           const SizedBox(height: 24),
-          ...drivers.map((d) => DriverCard(
-                name: d['name'] as String,
-                status: d['status'] as String,
-                statusBgColor: d['statusBgColor'] as Color,
-                statusColor: d['statusColor'] as Color,
-                phone: d['phone'] as String,
-                metric1: d['metric1'] as String,
-                metric1Icon: d['metric1Icon'] as IconData,
-                metric2: d['metric2'] as String,
-                accentStripColor: d['accentStripColor'] as Color,
-                isOffline: d['isOffline'] as bool,
-              )),
+          ...drivers.map(
+            (d) => DriverCard(
+              name: d['name'] as String,
+              status: d['status'] as String,
+              statusBgColor: d['statusBgColor'] as Color,
+              statusColor: d['statusColor'] as Color,
+              phone: d['phone'] as String,
+              metric1: d['metric1'] as String,
+              metric1Icon: d['metric1Icon'] as IconData,
+              metric2: d['metric2'] as String,
+              accentStripColor: d['accentStripColor'] as Color,
+              isOffline: d['isOffline'] as bool,
+              onTap: () {
+                // Hardcoding an ID for demo purposes
+                context.go('/drivers/d123');
+              },
+            ),
+          ),
         ],
       ),
       floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 80.0),
+        padding: const EdgeInsets.only(bottom: 90.0),
         child: FloatingActionButton.extended(
-          onPressed: () {},
+          onPressed: () {
+            context.go('/drivers/add');
+          },
           icon: const Icon(Icons.person_add),
-          label: const Text('Add New Driver', style: TextStyle(fontWeight: FontWeight.bold)),
+          label: const Text(
+            'Add New Driver',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
         ),
       ),
     );

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driver Profile - VandiPilot</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-fixed": "#00201c",
+                        "on-tertiary-container": "#98805d",
+                        "on-secondary-fixed-variant": "#005048",
+                        "background": "#f7f9fb",
+                        "surface-variant": "#e0e3e5",
+                        "primary": "#000000",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed": "#dae2fd",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-container": "#006f64",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-error-container": "#93000a",
+                        "outline": "#76777d",
+                        "surface-dim": "#d8dadc",
+                        "secondary-container": "#6df5e1",
+                        "secondary": "#006b5f",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#45464d",
+                        "on-background": "#191c1e",
+                        "primary-container": "#131b2e",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#7c839b",
+                        "secondary-fixed": "#71f8e4",
+                        "tertiary": "#000000",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "on-surface": "#191c1e",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-primary-fixed": "#131b2e",
+                        "surface": "#f7f9fb",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed": "#271901",
+                        "surface-tint": "#565e74",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "primary-fixed-dim": "#bec6e0",
+                        "tertiary-container": "#271901",
+                        "on-secondary": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased mb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white dark:bg-slate-900 shadow-sm dark:shadow-none flex items-center justify-between px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors scale-95 active:opacity-80 transition-all p-1 rounded-full">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-50">arrow_back</span>
+</button>
+<h1 class="font-headline text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50">Driver Profile</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-50">more_vert</span>
+</button>
+</div>
+</header>
+<main class="mt-20 px-4 md:px-8 max-w-4xl mx-auto space-y-8">
+<!-- Driver Profile Header Card -->
+<section class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-center md:items-start gap-6 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary-fixed"></div>
+<div class="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0">
+<img class="w-full h-full object-cover rounded-2xl shadow-md border-2 border-white" data-alt="Professional portrait of an experienced Indian male driver in his 40s wearing a clean uniform with a friendly expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAVlRgviACKZadu5oGlrjc6ZnihPexkWh1HnGBZIj7OqdsxFj6OcHZMOy6Nkpq2dXJesy6KJssSIKrK0LAxq3jcT0qJV4_Bq3MdVVDw5HmU_NuC91D6QGn9oIi2dJ6kxIUQp6245B7IoLIMJ7vkCu_B9pwXc3gfNdszovYd5YdaUuYiXFfD1y_R9zZwP8oIk83FYe4CJKP63rsReKV6hnxeDkY1i9o2HfW4NevIoNw2XNC_QNMrqMXggQF-Z_Uak-o2bRktz2zgTpB"/>
+<div class="absolute -bottom-1 -right-1 bg-secondary text-white p-1 rounded-full border-2 border-white shadow-sm flex items-center justify-center" style="background-color: #14b8a6;">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-grow text-center md:text-left">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+<div>
+<h2 class="text-2xl font-headline font-bold text-on-surface tracking-tight">Suresh Kumar</h2>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mt-1">Senior Logistics Pilot</p>
+</div>
+<div class="bg-secondary-container px-4 py-1.5 rounded-full inline-flex items-center gap-2 self-center md:self-start" style="background-color: #14b8a633;">
+<span class="material-symbols-outlined text-secondary text-base" style="color: #14b8a6;">stars</span>
+<span class="text-on-secondary-container font-label text-[10px] font-bold uppercase tracking-wider">12 Years Experience</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-xl">
+<span class="material-symbols-outlined text-on-primary-container">call</span>
+<div class="text-left">
+<p class="font-label text-[10px] uppercase text-on-surface-variant">Phone Number</p>
+<p class="font-semibold text-on-surface text-sm">+91 98765 43210</p>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-xl">
+<span class="material-symbols-outlined text-on-primary-container">badge</span>
+<div class="text-left">
+<p class="font-label text-[10px] uppercase text-on-surface-variant">Driving License</p>
+<p class="font-semibold text-on-surface text-sm">KA-01-MD-9921</p>
+</div>
+</div><div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-xl">
+<span class="material-symbols-outlined text-on-primary-container">fingerprint</span>
+<div class="text-left">
+<p class="font-label text-[10px] uppercase text-on-surface-variant">Aadhaar Number</p>
+<p class="font-semibold text-on-surface text-sm">XXXX-XXXX-8829</p>
+</div>
+</div>
+</div><div class="mt-4 border-t border-outline-variant pt-4">
+<p class="font-label text-[10px] uppercase text-on-surface-variant mb-2 tracking-widest">Documents</p>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-3 py-2 bg-surface-container-low rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm text-[#0f172a]">description</span>
+<span class="text-xs font-semibold">Driving License</span>
+<span class="material-symbols-outlined text-sm text-[#14b8a6]">visibility</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-2 bg-surface-container-low rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm text-[#0f172a]">badge</span>
+<span class="text-xs font-semibold">Aadhaar Card</span>
+<span class="material-symbols-outlined text-sm text-[#14b8a6]">visibility</span>
+</button>
+</div>
+</div>
+<div class="mt-6">
+<button class="w-full py-3 bg-[#14b8a6] hover:bg-[#0d9488] text-white font-headline font-bold rounded-xl shadow-lg shadow-teal-500/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">edit</span>
+        EDIT PROFILE
+    </button>
+</div></div>
+</section>
+<!-- Schedule & Availability Section -->
+<section class="space-y-6">
+<h3 class="font-headline font-semibold text-lg text-on-surface px-1">Schedule &amp; Availability</h3>
+<div class="flex overflow-x-auto gap-3 no-scrollbar pb-2 px-1">
+<!-- Day 1 (Active) -->
+<div class="flex-shrink-0 w-16 h-20 rounded-2xl bg-secondary-fixed border-2 border-secondary flex flex-col items-center justify-center transition-all cursor-pointer">
+<span class="font-label text-[10px] uppercase font-bold text-on-secondary-fixed">Oct</span>
+<span class="font-headline text-xl font-extrabold text-on-secondary-fixed">25</span>
+<span class="font-label text-[10px] text-on-secondary-fixed/70">Mon</span>
+</div>
+<!-- Day 2-14 -->
+<div class="flex-shrink-0 w-16 h-20 rounded-2xl bg-surface-container-lowest border-2 border-transparent flex flex-col items-center justify-center hover:bg-surface-container transition-all cursor-pointer">
+<span class="font-label text-[10px] uppercase font-medium text-on-surface-variant">Oct</span>
+<span class="font-headline text-xl font-bold text-on-surface">26</span>
+<span class="font-label text-[10px] text-on-surface-variant">Tue</span>
+</div>
+<div class="flex-shrink-0 w-16 h-20 rounded-2xl bg-surface-container-lowest border-2 border-transparent flex flex-col items-center justify-center hover:bg-surface-container transition-all cursor-pointer">
+<span class="font-label text-[10px] uppercase font-medium text-on-surface-variant">Oct</span>
+<span class="font-headline text-xl font-bold text-on-surface">27</span>
+<span class="font-label text-[10px] text-on-surface-variant">Wed</span>
+</div>
+<div class="flex-shrink-0 w-16 h-20 rounded-2xl bg-surface-container-lowest border-2 border-transparent flex flex-col items-center justify-center hover:bg-surface-container transition-all cursor-pointer">
+<span class="font-label text-[10px] uppercase font-medium text-on-surface-variant">Oct</span>
+<span class="font-headline text-xl font-bold text-on-surface">28</span>
+<span class="font-label text-[10px] text-on-surface-variant">Thu</span>
+</div>
+<div class="flex-shrink-0 w-16 h-20 rounded-2xl bg-surface-container-lowest border-2 border-transparent flex flex-col items-center justify-center hover:bg-surface-container transition-all cursor-pointer">
+<span class="font-label text-[10px] uppercase font-medium text-on-surface-variant">Oct</span>
+<span class="font-headline text-xl font-bold text-on-surface">29</span>
+<span class="font-label text-[10px] text-on-surface-variant">Fri</span>
+</div>
+<div class="flex-shrink-0 w-16 h-20 rounded-2xl bg-surface-container-lowest border-2 border-transparent flex flex-col items-center justify-center hover:bg-surface-container transition-all cursor-pointer">
+<span class="font-label text-[10px] uppercase font-medium text-on-surface-variant">Oct</span>
+<span class="font-headline text-xl font-bold text-on-surface text-error">30</span>
+<span class="font-label text-[10px] text-on-surface-variant">Sat</span>
+</div>
+<div class="flex-shrink-0 w-16 h-20 rounded-2xl bg-surface-container-lowest border-2 border-transparent flex flex-col items-center justify-center hover:bg-surface-container transition-all cursor-pointer">
+<span class="font-label text-[10px] uppercase font-medium text-on-surface-variant">Oct</span>
+<span class="font-headline text-xl font-bold text-on-surface text-error">31</span>
+<span class="font-label text-[10px] text-on-surface-variant">Sun</span>
+</div>
+</div>
+<div class="bg-primary-container text-white p-6 rounded-2xl flex items-center justify-between shadow-lg">
+<div class="space-y-1">
+<p class="text-on-primary-container font-label text-xs uppercase tracking-widest">Duty Status</p>
+<h4 class="font-headline text-xl font-semibold">Available on Oct 25, 2023</h4>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-14 h-8 bg-on-primary-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-1 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+</section>
+<!-- Assigned Trips Section -->
+<section class="space-y-6">
+<div class="flex items-center justify-between px-1">
+<h3 class="font-headline font-semibold text-lg text-on-surface">Assigned Trips</h3>
+<div class="flex p-1 bg-surface-container-low rounded-xl">
+<button class="px-4 py-1.5 rounded-lg text-xs font-bold font-label uppercase tracking-wider bg-surface-container-lowest text-primary shadow-sm">Upcoming</button>
+<button class="px-4 py-1.5 rounded-lg text-xs font-bold font-label uppercase tracking-wider text-on-surface-variant">Completed</button>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Trip Card 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm flex flex-col gap-4 relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary-fixed group-hover:w-2 transition-all"></div>
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up headshot of a professional business executive man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_Ldkk-rlgzC3tR12XHNPQONae9FVUW5Q6BEaEZde9dlj5ym0-oLG-ShJL18om96vkvNXLGn0auLUax2f-qQ4L8Rr8XszQ7JhkjYGL9oXDSO8i_jGF9toQvCEdory0UYIDhgpFeNv_-vT0Pzz3kHdEA1IjUIYh2e6tPcKZ0HiO0VgXr7YmBUiQjAdA6fxkNJa4wvMKGoICKnz4AalePX_dIBS98skfBsXr8Yf2U7RfmZ_KqlnfbGA8lUql7Lxn94v2u-ktih0RTwno"/>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface">Rahul Sharma</h4>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Premium Passenger</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline text-lg font-extrabold text-on-surface">09:30 AM</span>
+<p class="font-label text-[10px] text-secondary font-bold uppercase tracking-tighter">In 45 Mins</p>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low p-4 rounded-xl">
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-sm">radio_button_checked</span>
+<div class="w-0.5 h-6 bg-outline-variant"></div>
+<span class="material-symbols-outlined text-on-error-container text-sm">location_on</span>
+</div>
+<div class="flex-grow flex flex-col justify-between h-14">
+<div>
+<p class="font-label text-[10px] text-on-surface-variant leading-none">PICKUP</p>
+<p class="text-sm font-semibold truncate">Andheri East, Western Exp Highway</p>
+</div>
+<div>
+<p class="font-label text-[10px] text-on-surface-variant leading-none">DROPOFF</p>
+<p class="text-sm font-semibold truncate">Chhatrapati Shivaji International Airport</p>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center pt-2">
+<div class="flex gap-2">
+<div class="flex items-center gap-1 px-3 py-1 bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-base">payments</span>
+<span class="font-label text-xs font-bold">₹850</span>
+</div>
+</div>
+<button class="bg-primary text-white font-label text-[10px] font-bold uppercase tracking-widest px-6 py-2 rounded-full hover:scale-105 active:scale-95 transition-all">
+                            View Details
+                        </button>
+</div>
+</div>
+<!-- Trip Card 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm flex flex-col gap-4 relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary-fixed/50 group-hover:w-2 transition-all"></div>
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional portrait of a business woman smiling with a soft natural lighting background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8n6xKOEXO1A0oaXNFFYjBt0ywkhsBMekpq8ixZWtN6eA8qxpx3f_HZsaciRmsv0o8W6QHsG_f59YY4xY0ZrhSIWhzFyaDe44_y07697OTexZjrSV0ZeDoWENUpt1gEjEA6bnuelVD1MY5rqRxGl5DIgIe7qQRpEs1MEyF_yGSHOUKn-ojMu6f76DEjKK72Mb5wjlqafh74CSSiuFGNWJ1HtTISrgr9C2drbkJ7Lz3GCorsfFjnvADoFJp1r0pFN_TZyP0KPAIVZLk"/>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface">Priya Singh</h4>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Corporate Client</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline text-lg font-extrabold text-on-surface">02:15 PM</span>
+<p class="font-label text-[10px] text-on-surface-variant font-bold uppercase tracking-tighter">Scheduled</p>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low p-4 rounded-xl">
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-sm">radio_button_checked</span>
+<div class="w-0.5 h-6 bg-outline-variant"></div>
+<span class="material-symbols-outlined text-on-error-container text-sm">location_on</span>
+</div>
+<div class="flex-grow flex flex-col justify-between h-14">
+<div>
+<p class="font-label text-[10px] text-on-surface-variant leading-none">PICKUP</p>
+<p class="text-sm font-semibold truncate">Bandra Kurla Complex (BKC)</p>
+</div>
+<div>
+<p class="font-label text-[10px] text-on-surface-variant leading-none">DROPOFF</p>
+<p class="text-sm font-semibold truncate">Lower Parel, Business District</p>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center pt-2">
+<div class="flex gap-2">
+<div class="flex items-center gap-1 px-3 py-1 bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-base">payments</span>
+<span class="font-label text-xs font-bold">₹420</span>
+</div>
+</div>
+<button class="bg-primary text-white font-label text-[10px] font-bold uppercase tracking-widest px-6 py-2 rounded-full hover:scale-105 active:scale-95 transition-all">
+                            View Details
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] rounded-full max-w-md bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_8px_24px_rgba(0,0,0,0.06)] flex justify-around items-center px-6 py-3 z-50">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors hover:scale-110 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold mt-1">Fleet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors hover:scale-110 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">route</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold mt-1">Trips</span>
+</a>
+<a class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-400 relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-teal-500 after:rounded-full hover:scale-110 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold mt-1">Drivers</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors hover:scale-110 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-bold mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add Driver | VandiPilot</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed": "#00201c",
+                        "secondary-container": "#6df5e1",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary-container": "#7c839b",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2d3133",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "tertiary-fixed": "#fcdeb5",
+                        "surface-container": "#eceef0",
+                        "secondary": "#006b5f",
+                        "surface-container-low": "#f2f4f6",
+                        "on-error": "#ffffff",
+                        "on-background": "#191c1e",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "on-tertiary-container": "#98805d",
+                        "tertiary-container": "#271901",
+                        "primary-container": "#131b2e",
+                        "inverse-on-surface": "#eff1f3",
+                        "background": "#f7f9fb",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#271901",
+                        "secondary-fixed": "#71f8e4",
+                        "surface-dim": "#d8dadc",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#565e74",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface-variant": "#45464d",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#006f64",
+                        "primary": "#000000",
+                        "outline": "#76777d",
+                        "tertiary": "#000000",
+                        "outline-variant": "#c6c6cd",
+                        "on-secondary-fixed-variant": "#005048",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "primary-fixed": "#dae2fd"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .label-text {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-[#f7f9fb]/80 backdrop-blur-xl fixed top-0 w-full z-50 flex items-center h-16 px-6 w-full">
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[#0f172a]" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="text-[#0f172a] font-['Plus_Jakarta_Sans'] font-semibold tracking-tight text-lg">Add Driver</h1>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-2xl mx-auto space-y-8">
+<!-- Profile Picture Upload Section -->
+<section class="flex flex-col items-center">
+<div class="relative group">
+<div class="w-32 h-32 rounded-full bg-surface-container-low flex items-center justify-center border-4 border-surface-container-lowest shadow-sm overflow-hidden transition-transform duration-300 hover:scale-105">
+<img alt="Driver Profile Placeholder" class="w-full h-full object-cover opacity-60" data-alt="Close up studio portrait of a professional male driver in a clean uniform with a friendly neutral expression against a light grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxbtOp5zQKb-gw0K1utvKxw5Iukv1Sf0BWaXSt0kjJKk1iE1h5_OUcejbk7sdZMxYJ0GGfx5sZx0-XgmSt9jZGn59uQvketdL3XTVzf2tRjshJ5Ec2GE1rT0hT_yCV2HPE0K21f3Iz6hKSP4wx5kYS81RXINXi-kg3thAGlIXvLjyU4-i6zmCXqG31MsC_StmbXk_frcaRdp6jDgmPGTIkVuiTkfc4NNtRCjOiZRvQzy0ceEJlKzF4p3cCC0kNO6k39SpZINIUxesA"/>
+<div class="absolute inset-0 bg-primary-container/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white" data-icon="photo_camera">photo_camera</span>
+</div>
+</div>
+<button class="absolute bottom-0 right-0 bg-[#14b8a6] text-white p-2 rounded-full shadow-lg scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button><div class="absolute top-0 right-0 bg-[#14b8a6] text-white p-1 rounded-full shadow-md flex items-center justify-center border-2 border-white">
+<span class="material-symbols-outlined text-[14px] font-bold" data-icon="check">check</span>
+</div>
+</div>
+<p class="mt-4 text-xs font-label font-bold uppercase tracking-[0.05em] text-on-primary-container">Upload Driver Photo</p>
+</section>
+<!-- Personal Information Section -->
+<section class="space-y-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-1 h-6 bg-[#71f8e4] rounded-full"></span>
+<h2 class="text-on-primary-fixed font-headline font-bold text-lg">Personal Information</h2>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl space-y-5">
+<div class="space-y-2">
+<label class="block text-[10px] font-label font-bold uppercase tracking-[0.05em] text-on-primary-container ml-1">Full Name</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-3 text-on-surface placeholder:text-outline-variant focus:ring-2 focus:ring-[#14b8a6] transition-all" placeholder="e.g. Alexander Pierce" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-[10px] font-label font-bold uppercase tracking-[0.05em] text-on-primary-container ml-1">Phone Number</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-lg" data-icon="call">call</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl pl-12 pr-4 py-3 text-on-surface placeholder:text-outline-variant focus:ring-2 focus:ring-[#14b8a6] transition-all" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Professional Details Section -->
+<section class="space-y-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-1 h-6 bg-[#71f8e4] rounded-full"></span>
+<h2 class="text-on-primary-fixed font-headline font-bold text-lg">Professional Details</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-6 rounded-xl space-y-2">
+<label class="block text-[10px] font-label font-bold uppercase tracking-[0.05em] text-on-primary-container ml-1">Driving License Number</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-lg" data-icon="badge">badge</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl pl-12 pr-4 py-3 text-on-surface placeholder:text-outline-variant focus:ring-2 focus:ring-[#14b8a6] transition-all" placeholder="ABC-12345-XYZ" type="text"/>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl space-y-2">
+<label class="block text-[10px] font-label font-bold uppercase tracking-[0.05em] text-on-primary-container ml-1">Years of Experience</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-lg" data-icon="history_edu">history_edu</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl pl-12 pr-4 py-3 text-on-surface placeholder:text-outline-variant focus:ring-2 focus:ring-[#14b8a6] transition-all" placeholder="5" type="number"/>
+</div>
+</div><div class="bg-surface-container-low p-6 rounded-xl space-y-2">
+<label class="block text-[10px] font-label font-bold uppercase tracking-[0.05em] text-on-primary-container ml-1">AADHAAR NUMBER</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-lg" data-icon="badge">badge</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl pl-12 pr-4 py-3 text-on-surface placeholder:text-outline-variant focus:ring-2 focus:ring-[#14b8a6] transition-all" inputmode="numeric" placeholder="1234 5678 9012" type="number"/>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl flex items-center justify-between md:col-span-2">
+<div class="flex gap-4 items-center">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-primary-fixed">Verification Status</h4>
+<p class="text-xs text-on-primary-container">Mark this driver's documents as verified</p>
+</div>
+</div>
+<div class="w-12 h-6 bg-[#14b8a6] rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div></div>
+</section><!-- Document Upload Section -->
+<section class="space-y-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-1 h-6 bg-[#71f8e4] rounded-full"></span>
+<h2 class="text-on-primary-fixed font-headline font-bold text-lg">Document Upload</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Driving License Upload -->
+<div class="bg-surface-container-low p-6 rounded-xl border-2 border-dashed border-outline-variant/30 flex flex-col items-center text-center space-y-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-2xl" data-icon="upload_file">upload_file</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-primary-fixed">Driving License (Front &amp; Back)</h4>
+<p class="text-xs text-on-primary-container mt-1">Tap to upload or take a photo</p>
+</div>
+<button class="flex items-center gap-2 bg-[#14b8a6] text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm" data-icon="cloud_upload">cloud_upload</span>
+Upload
+</button>
+</div>
+<!-- Aadhaar Card Upload -->
+<div class="bg-surface-container-low p-6 rounded-xl border-2 border-dashed border-outline-variant/30 flex flex-col items-center text-center space-y-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-2xl" data-icon="upload_file">upload_file</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-primary-fixed">Aadhaar Card (Front &amp; Back)</h4>
+<p class="text-xs text-on-primary-container mt-1">Tap to upload or take a photo</p>
+</div>
+<button class="flex items-center gap-2 bg-[#14b8a6] text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm" data-icon="cloud_upload">cloud_upload</span>
+Upload
+</button>
+</div>
+</div>
+</section>
+<!-- Notification Switch Placeholder (Bonus UI Detail) -->
+<section class="bg-surface-container-low p-6 rounded-xl flex items-center justify-between">
+<div class="flex gap-4 items-center">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="notifications_active">notifications_active</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-primary-fixed">Active Status</h4>
+<p class="text-xs text-on-primary-container">Make driver available for dispatch immediately</p>
+</div>
+</div>
+<div class="w-12 h-6 bg-[#14b8a6] rounded-full relative">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 left-0 right-0 p-6 bg-surface/80 backdrop-blur-md">
+<button class="w-full max-w-2xl mx-auto flex items-center justify-center gap-3 bg-gradient-to-br from-[#14b8a6] to-[#0f766e] text-white py-4 rounded-xl font-bold text-sm uppercase tracking-widest shadow-[0_8px_24px_rgba(20,184,166,0.2)] hover:scale-[1.02] active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined" data-icon="save" style="font-variation-settings: 'FILL' 1;">save</span>
+            Save Driver
+        </button>
+</div>
+<!-- BottomNavBar (Hidden for Transactional/Add Flow as per Shell Visibility Rules) -->
+<!-- Suppression logic applied: This is a sub-page with a clear back action and transactional focus. -->
+</body></html>

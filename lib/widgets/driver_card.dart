@@ -12,6 +12,7 @@ class DriverCard extends StatelessWidget {
   final String metric2;
   final Color accentStripColor;
   final bool isOffline;
+  final VoidCallback? onTap;
 
   const DriverCard({
     super.key,
@@ -25,6 +26,7 @@ class DriverCard extends StatelessWidget {
     required this.metric2,
     required this.accentStripColor,
     this.isOffline = false,
+    this.onTap,
   });
 
   @override
@@ -33,19 +35,21 @@ class DriverCard extends StatelessWidget {
 
     return Opacity(
       opacity: isOffline ? 0.8 : 1.0,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 16),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceContainerLowest,
-          borderRadius: BorderRadius.circular(24),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.primary.withOpacity(0.04),
-              blurRadius: 8,
-              offset: const Offset(0, 4),
-            )
-          ]
-        ),
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 16),
+          decoration: BoxDecoration(
+            color: AppColors.surfaceContainerLowest,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primary.withValues(alpha: 0.04), // Fix another opacity while we're at it
+                blurRadius: 8,
+                offset: const Offset(0, 4),
+              )
+            ]
+          ),
         clipBehavior: Clip.antiAlias,
         child: IntrinsicHeight(
           child: Row(
@@ -151,6 +155,7 @@ class DriverCard extends StatelessWidget {
             ],
           ),
         ),
+       ),
       ),
     );
   }

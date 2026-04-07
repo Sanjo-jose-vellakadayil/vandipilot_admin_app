@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VandiPilot - Admin Analytics &amp; Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed-variant": "#3f465c",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#bec6e0",
+                      "tertiary-fixed": "#fcdeb5",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c6c6cd",
+                      "inverse-on-surface": "#eff1f3",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container-high": "#e6e8ea",
+                      "primary": "#000000",
+                      "on-error-container": "#93000a",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#4fdbc8",
+                      "on-surface-variant": "#45464d",
+                      "surface-bright": "#f7f9fb",
+                      "on-tertiary-fixed": "#271901",
+                      "on-secondary-container": "#006f64",
+                      "on-primary-container": "#7c839b",
+                      "tertiary": "#000000",
+                      "on-secondary-fixed": "#00201c",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "outline": "#76777d",
+                      "background": "#f7f9fb",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-container": "#98805d",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed": "#131b2e",
+                      "secondary-fixed": "#71f8e4",
+                      "primary-container": "#131b2e",
+                      "tertiary-fixed-dim": "#dec29a",
+                      "on-surface": "#191c1e",
+                      "tertiary-container": "#271901",
+                      "secondary": "#006b5f",
+                      "surface-container-low": "#f2f4f6",
+                      "surface-container": "#eceef0",
+                      "secondary-container": "#6df5e1",
+                      "primary-fixed": "#dae2fd",
+                      "inverse-surface": "#2d3133",
+                      "on-secondary-fixed-variant": "#005048",
+                      "surface-tint": "#565e74",
+                      "surface-dim": "#d8dadc",
+                      "inverse-primary": "#bec6e0",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-tertiary-fixed-variant": "#574425",
+                      "surface": "#f7f9fb",
+                      "on-background": "#191c1e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label": [
+                              "Inter"
+                      ]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface pb-32">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#f7f9fb]/80 dark:bg-slate-900/80 backdrop-blur-xl flex items-center justify-between px-6 h-16 w-full no-border tonal-shift bg-[#f2f4f6] dark:bg-slate-800">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#0f172a] dark:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-colors p-2 rounded-full active:opacity-80 transition-all scale-95" data-icon="arrow_back">arrow_back</button>
+<h1 class="font-['Plus_Jakarta_Sans'] font-semibold tracking-tight text-[#0f172a] dark:text-slate-100">Analytics &amp; Profile</h1>
+</div>
+<button class="material-symbols-outlined text-[#0f172a] dark:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-colors p-2 rounded-full active:opacity-80 transition-all scale-95" data-icon="more_vert">more_vert</button>
+</nav>
+<main class="max-w-6xl mx-auto px-6 mt-24">
+<!-- Admin User Header -->
+<header class="flex items-center gap-6 mb-8">
+<div class="relative">
+<img alt="Vandi Admin" class="w-20 h-20 rounded-full object-cover border-4 border-surface-container-low shadow-sm" data-alt="professional male executive in a sharp navy suit looking confidently at the camera, clean studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDRPhATZ637JTTmxLze28-VP51qXKVQNq-SfTnrq9SY49sDaeEvUCLhNdRcUD5akISBotYNpRum7zEGYg6Lq2YQsx-MGr2gk-GkcmZbB2Azc96MFUGJleu3GUFBNfpD2C_ffdQvMto1xu5SGs8xljKO3SNr3zYYj8fPUI9YoUAsC0f_mhN_T6dAffZe-1Ol_9ohMqTznX-i0r7H89nOi9X_YaawzTpjhBZoHjn-iePIxmNu2TtOcMtc3WLtYKsENPGOWOs47Gfn_xB"/>
+<div class="absolute bottom-0 right-0 w-6 h-6 bg-secondary rounded-full border-2 border-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div>
+<h2 class="text-2xl font-bold tracking-tight text-on-primary-fixed">Vandi Admin</h2>
+<p class="text-sm font-label uppercase tracking-widest text-secondary font-bold">Fleet Controller</p>
+</div>
+</header>
+<!-- Analysis Filters -->
+<section class="mb-10 flex flex-col md:flex-row gap-6">
+<div class="flex-1">
+<p class="text-[10px] font-label font-bold uppercase tracking-wider text-outline mb-3">Time Period</p>
+<div class="bg-surface-container-low p-1 rounded-xl flex gap-1">
+<button class="flex-1 py-2 px-4 rounded-lg bg-surface-container-lowest shadow-sm text-sm font-semibold transition-all">Today</button>
+<button class="flex-1 py-2 px-4 rounded-lg hover:bg-surface-container-high text-sm font-medium transition-all">Week</button>
+<button class="flex-1 py-2 px-4 rounded-lg hover:bg-surface-container-high text-sm font-medium transition-all">Month</button>
+<button class="flex-1 py-2 px-4 rounded-lg hover:bg-surface-container-high text-sm font-medium transition-all flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+                        Custom
+                    </button>
+</div>
+</div>
+<div class="md:w-1/3">
+<p class="text-[10px] font-label font-bold uppercase tracking-wider text-outline mb-3">Primary Metric</p>
+<div class="bg-surface-container-low p-1 rounded-xl flex gap-1">
+<button class="flex-1 py-2 px-4 rounded-lg bg-surface-container-lowest shadow-sm text-sm font-semibold transition-all">Trips</button>
+<button class="flex-1 py-2 px-4 rounded-lg hover:bg-surface-container-high text-sm font-medium transition-all">Income</button>
+<button class="flex-1 py-2 px-4 rounded-lg hover:bg-surface-container-high text-sm font-medium transition-all">Drivers</button>
+</div>
+</div>
+</section>
+<!-- Main Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Income Analytics (10/90 Split) -->
+<section class="lg:col-span-8 bg-surface-container-lowest rounded-[1.5rem] p-8 relative overflow-hidden group shadow-sm transition-all hover:shadow-md border-l-4 border-secondary-fixed">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-6">
+<div>
+<p class="text-[11px] font-label font-bold uppercase tracking-widest text-outline">Total Estimated Fare</p>
+<h3 class="text-4xl md:text-5xl font-black tracking-tighter text-on-primary-fixed mt-1">₹12,45,000</h3>
+</div>
+<div class="bg-secondary-container/30 p-3 rounded-2xl">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="payments">payments</span>
+</div>
+</div>
+<div class="space-y-6 mt-10">
+<div>
+<div class="flex justify-between items-end mb-3">
+<div>
+<p class="text-sm font-bold text-on-surface">Driver Earnings (90%)</p>
+<p class="text-xs text-outline">Payouts processed daily</p>
+</div>
+<span class="text-lg font-bold text-on-surface">₹11,20,500</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[90%] rounded-full shadow-[0_0_12px_rgba(113,248,228,0.4)]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-3">
+<div>
+<p class="text-sm font-bold text-on-surface">Company Earnings (10%)</p>
+<p class="text-xs text-outline">Service fees &amp; commissions</p>
+</div>
+<span class="text-lg font-bold text-on-surface">₹1,24,500</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[10%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Subtle Gradient Glow -->
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-secondary/5 rounded-full blur-3xl pointer-events-none group-hover:bg-secondary/10 transition-colors"></div>
+</section>
+<!-- Overview Metrics -->
+<div class="lg:col-span-4 grid grid-cols-1 gap-6">
+<section class="bg-surface-container-lowest rounded-[1.5rem] p-6 border-l-4 border-secondary-fixed shadow-sm">
+<p class="text-[11px] font-label font-bold uppercase tracking-widest text-outline mb-2">Total Trips</p>
+<div class="flex items-end justify-between">
+<h4 class="text-4xl font-extrabold tracking-tight">1,248</h4>
+<div class="flex items-center text-secondary font-bold text-xs bg-secondary-container/20 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="trending_up">trending_up</span>
+                            +12%
+                        </div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/10">
+<p class="text-[11px] text-outline font-medium">Last 24 hours: 142 trips</p>
+</div>
+</section>
+<section class="bg-surface-container-lowest rounded-[1.5rem] p-6 border-l-4 border-secondary-fixed shadow-sm">
+<p class="text-[11px] font-label font-bold uppercase tracking-widest text-outline mb-2">Registered Drivers</p>
+<div class="flex items-end justify-between">
+<h4 class="text-4xl font-extrabold tracking-tight">156</h4>
+<div class="flex items-center text-secondary font-bold text-xs bg-secondary-container/20 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="check_circle">check_circle</span>
+                            Active
+                        </div>
+</div>
+<div class="mt-4 flex -space-x-2">
+<img alt="Driver 1" class="w-8 h-8 rounded-full border-2 border-white" data-alt="portrait of a male driver smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz2-MyfKjP7LugHnWY-YscfZclfkD1kSImQYhgUozJRx3-6cLklOxJh0Huv3seP0j12eIZrsF4zBWBivRIrAhwsnjiuSNvRnSBUTGI1Et86bT8UM7aiXgKqsFNvYNzQO5K1wLpQPWx-e96rvK_DLfWZhP1wx8KnF-kIsJaXLLF4Nmhl3MsJ2pfDoycoWK3AJuhAXVQTrye5lO34uPdR2DcgZscWy7sIsNIFaizmI_RC2kunlgLFaBFv3KtarGuNA0P8Mr61V5zAvCz"/>
+<img alt="Driver 2" class="w-8 h-8 rounded-full border-2 border-white" data-alt="portrait of a female driver smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw2AzkWTZ-_GKAtyKl1RDlIzwckJ1jiKCaYmNIQNSIxinn8qyw_a3SjuTpCkx5TMZQIyIo03yvDESjNLOAZWcBlYfVbobm2IQ8x7odA2CPTmD7x6Upugym4Oz4nqjZHQX_Ihn9vCkeSyEEF6zBW5uFJdbxsTRKc8B6ECvBEgf-XzMs__eEq9mZxmgK_XMAvEcQue_ts1eoSrLyFVCtUu0jGR_HMUglAkQ3sKPoi2jt4J3Pyc-g6LbBljT1XbyUiktDlXe6c8CfQNG-"/>
+<img alt="Driver 3" class="w-8 h-8 rounded-full border-2 border-white" data-alt="portrait of an older male driver" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTO3z6Df9m5sWwcuuVEbgc24UTXQS7yhsUy_aas3VAXxhdET54ulFoiC9e4Gcru6lZbDp6b2LpFjLHe6BjKVTofWFfYOZJR4AaA5pGOwtB6QsIjd6q41yDNEV2Muv9A3zlQxibbhduJbGJNAcHqvUIg6p1S6sV2qqRfAlRLAL3LSoAtVWVbisTn1EQ_-a4HZyCZ1MNsFMiVvRsdpMsMYXUHkTHqBDVKHdv3X7FpUZmAZ3w9j1oCOhnIWysC7dgseowvF6BtABgIa-H"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container text-[10px] flex items-center justify-center font-bold text-outline">+153</div>
+</div>
+</section>
+</div>
+<!-- Growth/Trend Section -->
+<section class="lg:col-span-12 bg-surface-container-low rounded-[1.5rem] p-8 border border-white/40">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+<div>
+<h4 class="text-xl font-bold text-on-primary-fixed">Trip Volume Trends</h4>
+<p class="text-sm text-outline">System throughput for the last 7 days</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-secondary rounded-full"></div>
+<span class="text-xs font-bold text-outline uppercase tracking-wider">Current Period</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-outline/20 rounded-full"></div>
+<span class="text-xs font-bold text-outline uppercase tracking-wider">Prev. Period</span>
+</div>
+</div>
+</div>
+<!-- Mock Graph Area -->
+<div class="h-48 w-full flex items-end gap-2 md:gap-4">
+<div class="flex-1 bg-secondary/10 rounded-t-lg relative group h-1/4">
+<div class="absolute bottom-0 w-full bg-secondary-container/40 h-full rounded-t-lg transition-all group-hover:bg-secondary-container/60"></div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all text-[10px] font-bold bg-on-surface text-white px-2 py-1 rounded">112</div>
+</div>
+<div class="flex-1 bg-secondary/10 rounded-t-lg relative group h-2/4">
+<div class="absolute bottom-0 w-full bg-secondary-container/40 h-full rounded-t-lg transition-all group-hover:bg-secondary-container/60"></div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all text-[10px] font-bold bg-on-surface text-white px-2 py-1 rounded">245</div>
+</div>
+<div class="flex-1 bg-secondary/10 rounded-t-lg relative group h-3/5">
+<div class="absolute bottom-0 w-full bg-secondary-container/40 h-full rounded-t-lg transition-all group-hover:bg-secondary-container/60"></div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all text-[10px] font-bold bg-on-surface text-white px-2 py-1 rounded">298</div>
+</div>
+<div class="flex-1 bg-secondary/10 rounded-t-lg relative group h-4/5">
+<div class="absolute bottom-0 w-full bg-secondary-container/40 h-full rounded-t-lg transition-all group-hover:bg-secondary-container/60"></div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all text-[10px] font-bold bg-on-surface text-white px-2 py-1 rounded">412</div>
+</div>
+<div class="flex-1 bg-secondary/10 rounded-t-lg relative group h-2/3">
+<div class="absolute bottom-0 w-full bg-secondary-container/40 h-full rounded-t-lg transition-all group-hover:bg-secondary-container/60"></div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all text-[10px] font-bold bg-on-surface text-white px-2 py-1 rounded">322</div>
+</div>
+<div class="flex-1 bg-secondary/10 rounded-t-lg relative group h-full">
+<div class="absolute bottom-0 w-full bg-secondary-container rounded-t-lg transition-all group-hover:bg-secondary-container shadow-[0_-4px_12px_rgba(113,248,228,0.3)]"></div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all text-[10px] font-bold bg-on-surface text-white px-2 py-1 rounded">512</div>
+</div>
+<div class="flex-1 bg-secondary/10 rounded-t-lg relative group h-3/4">
+<div class="absolute bottom-0 w-full bg-secondary-container/40 h-full rounded-t-lg transition-all group-hover:bg-secondary-container/60"></div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all text-[10px] font-bold bg-on-surface text-white px-2 py-1 rounded">388</div>
+</div>
+</div>
+<div class="flex justify-between mt-4 px-2">
+<span class="text-[10px] font-bold text-outline">MON</span>
+<span class="text-[10px] font-bold text-outline">TUE</span>
+<span class="text-[10px] font-bold text-outline">WED</span>
+<span class="text-[10px] font-bold text-outline">THU</span>
+<span class="text-[10px] font-bold text-outline">FRI</span>
+<span class="text-[10px] font-bold text-on-surface">SAT</span>
+<span class="text-[10px] font-bold text-outline">SUN</span>
+</div>
+</section>
+<!-- Detailed Stats -->
+<section class="lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-[1.5rem] flex items-center gap-4 hover:shadow-md transition-shadow">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="avg_pace">avg_pace</span>
+</div>
+<div>
+<p class="text-[10px] font-label font-bold uppercase tracking-wider text-outline">Avg. Trip Fare</p>
+<p class="text-xl font-bold text-on-surface">₹997.60</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[1.5rem] flex items-center gap-4 hover:shadow-md transition-shadow">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="star">star</span>
+</div>
+<div>
+<p class="text-[10px] font-label font-bold uppercase tracking-wider text-outline">Most Active Driver</p>
+<p class="text-xl font-bold text-on-surface">Rajesh K. <span class="text-xs font-medium text-outline">(48 trips)</span></p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[1.5rem] flex items-center gap-4 hover:shadow-md transition-shadow">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="schedule">schedule</span>
+</div>
+<div>
+<p class="text-[10px] font-label font-bold uppercase tracking-wider text-outline">Peak Demand Hours</p>
+<p class="text-xl font-bold text-on-surface">08:00 - 10:30 AM</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-6 left-0 right-0 z-50 flex justify-around items-center">
+<div class="bg-[#f7f9fb]/80 dark:bg-slate-900/80 backdrop-blur-xl w-[90%] max-w-md rounded-full px-4 py-2 flex justify-around items-center shadow-[0_8px_24px_rgba(15,23,42,0.06)] no-border bg-[#f2f4f6]/50 dark:bg-slate-800/50">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#0f172a] dark:hover:text-white transition-all hover:scale-110 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-[0.05em]">Fleet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#0f172a] dark:hover:text-white transition-all hover:scale-110 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-[0.05em]">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#0f172a] dark:hover:text-white transition-all hover:scale-110 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-[0.05em]">Drivers</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#006b5f] dark:text-[#71f8e4] after:content-[''] after:w-1 after:h-1 after:bg-[#006b5f] after:rounded-full after:mt-1 hover:text-[#0f172a] dark:hover:text-white transition-all hover:scale-110 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-[0.05em]">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

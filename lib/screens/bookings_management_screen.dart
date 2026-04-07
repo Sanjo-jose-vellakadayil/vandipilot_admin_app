@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../theme/app_colors.dart';
 import '../widgets/booking_item_card.dart';
 
@@ -12,7 +13,7 @@ class BookingsManagementScreen extends StatelessWidget {
     return Scaffold(
       body: ListView(
         padding: EdgeInsets.only(
-          top: MediaQuery.of(context).padding.top + kToolbarHeight + 20,
+          top: MediaQuery.of(context).padding.top + 20,
           left: 24,
           right: 24,
           bottom: 120, // space for bottom nav
@@ -60,14 +61,20 @@ class BookingsManagementScreen extends StatelessWidget {
                 child: TextField(
                   decoration: InputDecoration(
                     hintText: 'Search by customer name',
-                    prefixIcon: const Icon(Icons.search, color: AppColors.onSurfaceVariant),
+                    prefixIcon: const Icon(
+                      Icons.search,
+                      color: AppColors.onSurfaceVariant,
+                    ),
                     fillColor: AppColors.surfaceContainerLowest,
                     filled: true,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
                       borderSide: BorderSide.none,
                     ),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
                   ),
                 ),
               ),
@@ -80,10 +87,13 @@ class BookingsManagementScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: IconButton(
-                  icon: const Icon(Icons.calendar_month, color: AppColors.primary),
+                  icon: const Icon(
+                    Icons.calendar_month,
+                    color: AppColors.primary,
+                  ),
                   onPressed: () {},
                 ),
-              )
+              ),
             ],
           ),
           const SizedBox(height: 24),
@@ -153,6 +163,9 @@ class BookingsManagementScreen extends StatelessWidget {
             routeText: 'Bandra -> Airport',
             timeText: '4:00 PM',
             onAssignDriver: () {},
+            onTap: () {
+              context.push('/bookings/VP-92841-AH');
+            },
           ),
           BookingItemCard(
             customerName: 'Sarah Jenkins',
@@ -163,6 +176,9 @@ class BookingsManagementScreen extends StatelessWidget {
             routeText: 'Colaba -> Worli',
             timeText: '6:30 PM',
             onAssignDriver: () {},
+            onTap: () {
+              context.push('/bookings/VP-92842-SJ');
+            },
           ),
           BookingItemCard(
             customerName: 'Robert Chen',
@@ -174,13 +190,18 @@ class BookingsManagementScreen extends StatelessWidget {
             timeText: '09:15 AM',
             isLowerPriority: true,
             onAssignDriver: () {},
+            onTap: () {
+              context.push('/bookings/VP-92843-RC');
+            },
           ),
         ],
       ),
       floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 80.0),
+        padding: const EdgeInsets.only(bottom: 90),
         child: FloatingActionButton(
-          onPressed: () {},
+          onPressed: () {
+            context.push('/bookings/add');
+          },
           child: const Icon(Icons.add),
         ),
       ),

@@ -11,6 +11,7 @@ class BookingItemCard extends StatelessWidget {
   final String timeText;
   final bool isLowerPriority;
   final VoidCallback onAssignDriver;
+  final VoidCallback? onTap;
 
   const BookingItemCard({
     super.key,
@@ -22,6 +23,7 @@ class BookingItemCard extends StatelessWidget {
     required this.routeText,
     required this.timeText,
     required this.onAssignDriver,
+    this.onTap,
     this.isLowerPriority = false,
   });
 
@@ -30,7 +32,7 @@ class BookingItemCard extends StatelessWidget {
     final theme = Theme.of(context);
 
     // Bookings Item 1 (Urgent/Scheduled)
-    return Container(
+    Widget card = Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
         color: isLowerPriority
@@ -193,5 +195,14 @@ class BookingItemCard extends StatelessWidget {
         ),
       ),
     );
+
+    if (onTap != null) {
+      return GestureDetector(
+        onTap: onTap,
+        child: card,
+      );
+    }
+    return card;
   }
 }
+

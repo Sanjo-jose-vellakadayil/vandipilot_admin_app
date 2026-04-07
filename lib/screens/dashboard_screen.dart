@@ -13,14 +13,13 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Scaffold(
       extendBodyBehindAppBar: true,
-      extendBody: true,
+      extendBody: false,
       appBar: GlassAppBar(
         title: Row(
           children: [
@@ -32,7 +31,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 border: Border.all(color: AppColors.secondaryFixed, width: 2),
                 color: AppColors.surfaceContainerHigh,
               ),
-              child: const Icon(Icons.person, color: AppColors.onSurfaceVariant),
+              child: const Icon(
+                Icons.person,
+                color: AppColors.onSurfaceVariant,
+              ),
             ),
             const SizedBox(width: 12),
             Text(
@@ -44,10 +46,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ],
         ),
-        trailing: IconButton(
-          icon: const Icon(Icons.search),
-          onPressed: () {},
-        ),
+        trailing: IconButton(icon: const Icon(Icons.search), onPressed: () {}),
       ),
       body: ListView(
         padding: EdgeInsets.only(
@@ -64,10 +63,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
           _buildUpcomingTrips(theme),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {},
-        child: const Icon(Icons.add),
-      ),
+      // floatingActionButton: Padding(
+      //   padding: const EdgeInsets.only(bottom: 90),
+      //   child: FloatingActionButton(
+      //     onPressed: () {},
+      //     child: const Icon(Icons.add),
+      //   ),
+      // ),
     );
   }
 
@@ -120,7 +122,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: const Icon(Icons.calendar_today, size: 20),
-              )
+              ),
             ],
           ),
         ),
@@ -128,13 +130,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  Widget _buildDateCard(ThemeData theme, String label, String date, {bool isActive = false}) {
+  Widget _buildDateCard(
+    ThemeData theme,
+    String label,
+    String date, {
+    bool isActive = false,
+  }) {
     return Container(
       width: 72,
       height: 80,
       margin: const EdgeInsets.only(right: 16),
       decoration: BoxDecoration(
-        color: isActive ? AppColors.primaryContainer : AppColors.surfaceContainerLowest,
+        color: isActive
+            ? AppColors.primaryContainer
+            : AppColors.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(24),
         boxShadow: isActive
             ? [
@@ -142,7 +151,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   color: AppColors.primary.withOpacity(0.1),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
-                )
+                ),
               ]
             : null,
       ),
@@ -152,7 +161,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Text(
             label.toUpperCase(),
             style: theme.textTheme.labelMedium?.copyWith(
-              color: isActive ? AppColors.onPrimary.withOpacity(0.7) : AppColors.onSurface.withOpacity(0.6),
+              color: isActive
+                  ? AppColors.onPrimary.withOpacity(0.7)
+                  : AppColors.onSurface.withOpacity(0.6),
               fontSize: 10,
             ),
           ),
@@ -173,7 +184,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget _buildMetricCards(BuildContext context) {
     // If the screen is wide enough, put them in a row, else column
     final isDesktop = MediaQuery.of(context).size.width > 800;
-    
+
     final cards = [
       const MetricCard(
         title: "TODAY'S TRIPS",
@@ -201,17 +212,27 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     if (isDesktop) {
       return Row(
-        children: cards.map((c) => Expanded(child: Padding(
-          padding: EdgeInsets.only(right: c != cards.last ? 24.0 : 0),
-          child: c,
-        ))).toList(),
+        children: cards
+            .map(
+              (c) => Expanded(
+                child: Padding(
+                  padding: EdgeInsets.only(right: c != cards.last ? 24.0 : 0),
+                  child: c,
+                ),
+              ),
+            )
+            .toList(),
       );
     } else {
       return Column(
-        children: cards.map((c) => Padding(
-          padding: const EdgeInsets.only(bottom: 24.0),
-          child: c,
-        )).toList(),
+        children: cards
+            .map(
+              (c) => Padding(
+                padding: const EdgeInsets.only(bottom: 24.0),
+                child: c,
+              ),
+            )
+            .toList(),
       );
     }
   }

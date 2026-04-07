@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f2f4f6",
+                    "secondary-fixed": "#71f8e4",
+                    "background": "#f7f9fb",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "tertiary": "#000000",
+                    "on-primary-container": "#7c839b",
+                    "surface-bright": "#f7f9fb",
+                    "inverse-on-surface": "#eff1f3",
+                    "primary-container": "#131b2e",
+                    "primary-fixed": "#dae2fd",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#fcdeb5",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-variant": "#e0e3e5",
+                    "on-surface": "#191c1e",
+                    "error": "#ba1a1a",
+                    "surface": "#f7f9fb",
+                    "surface-dim": "#d8dadc",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-secondary-fixed-variant": "#005048",
+                    "on-background": "#191c1e",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary": "#006b5f",
+                    "on-surface-variant": "#45464d",
+                    "on-tertiary-fixed": "#271901",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "primary": "#000000",
+                    "surface-tint": "#565e74",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-container": "#eceef0",
+                    "secondary-container": "#6df5e1",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#bec6e0",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "on-secondary-container": "#006f64",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#76777d",
+                    "tertiary-container": "#271901",
+                    "on-secondary-fixed": "#00201c",
+                    "on-tertiary-container": "#98805d",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "inverse-surface": "#2d3133",
+                    "secondary-fixed-dim": "#4fdbc8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .kinetic-gradient-btn {
+            background: linear-gradient(135deg, #006b5f 0%, #14b8a6 100%);
+        }
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-100 transition-colors scale-95 duration-150 active:opacity-80">
+<span class="material-symbols-outlined text-slate-900" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline font-semibold tracking-tight text-lg text-slate-900">Edit Profile</h1>
+</div>
+<div class="w-10"></div> <!-- Spacer for balance -->
+</header>
+<main class="max-w-2xl mx-auto px-6 pt-24 pb-12">
+<!-- Profile Photo Section -->
+<div class="flex flex-col items-center mb-10">
+<div class="relative group">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-surface-container-lowest shadow-lg">
+<img class="w-full h-full object-cover" data-alt="Professional studio portrait of a middle-aged male driver with a warm, confident expression in soft cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8-ETJOAml-sFuBzLecTSXkcRDEc3v0Y5W_gIEPPI4M2rMlB_4Ea-jxBdtv35pzD_D5IMRa4MotUwdpgTcgT7CMXxuWZ0qsa6khfm7-7v4OjcOR855D7xZ1WWp6RWNurb_ZRa74gpKdN18ejRXegrD2NHzIC-0DtqvU2QK--CjtRINW_zNz8985_VERAAfjj5o24IFJjpY7TzT5UaSyiF-4xLErUoLuEyqJs-HYjZbZt4sYrla7FhcdUvNOfx0EyMbUu4bQw934gyw"/>
+</div>
+<button class="absolute bottom-0 right-0 p-2 bg-primary text-on-primary rounded-full shadow-xl hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="photo_camera">photo_camera</span>
+</button>
+</div>
+<p class="mt-4 text-xs font-label font-bold uppercase tracking-[0.05em] text-on-primary-container">Update Profile Photo</p>
+</div>
+<!-- Personal Information Card -->
+<section class="bg-surface-container-lowest rounded-xl p-8 mb-8 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary-fixed"></div>
+<h2 class="font-headline text-on-primary-fixed text-lg font-bold mb-6">Personal Information</h2>
+<div class="space-y-6">
+<!-- Full Name -->
+<div class="grid gap-2">
+<label class="font-label text-xs font-bold uppercase tracking-wider text-slate-500">Full Name</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-on-surface focus:ring-2 focus:ring-secondary-container transition-all font-body" type="text" value="Arjun Malhotra"/>
+</div>
+<div class="grid md:grid-cols-2 gap-6">
+<!-- Phone Number -->
+<div class="grid gap-2">
+<label class="font-label text-xs font-bold uppercase tracking-wider text-slate-500">Phone Number</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-on-surface focus:ring-2 focus:ring-secondary-container transition-all font-body" type="tel" value="+91 98765 43210"/>
+</div>
+<!-- Experience -->
+<div class="grid gap-2">
+<label class="font-label text-xs font-bold uppercase tracking-wider text-slate-500">Years of Experience</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-on-surface focus:ring-2 focus:ring-secondary-container transition-all font-body" type="number" value="8"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Identity & Licenses Card -->
+<section class="bg-surface-container-lowest rounded-xl p-8 mb-8 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary-fixed"></div>
+<h2 class="font-headline text-on-primary-fixed text-lg font-bold mb-6">Identity &amp; Credentials</h2>
+<div class="space-y-6">
+<!-- License Number -->
+<div class="grid gap-2">
+<label class="font-label text-xs font-bold uppercase tracking-wider text-slate-500">Driving License Number</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-on-surface focus:ring-2 focus:ring-secondary-container transition-all font-body" type="text" value="DL-1420230045678"/>
+</div>
+<!-- Aadhaar Number -->
+<div class="grid gap-2">
+<label class="font-label text-xs font-bold uppercase tracking-wider text-slate-500">Aadhaar Number</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-on-surface focus:ring-2 focus:ring-secondary-container transition-all font-body" type="text" value="5432 1234 8901"/>
+</div>
+</div>
+</section>
+<!-- Document Uploads -->
+<section class="mb-12">
+<h2 class="font-headline text-on-primary-fixed text-lg font-bold mb-6 px-2">Compliance Documents</h2>
+<div class="grid gap-6">
+<!-- Driving License Upload -->
+<div class="bg-surface-container-low rounded-xl p-6 border-2 border-dashed border-outline-variant hover:border-secondary transition-colors group cursor-pointer">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="badge">badge</span>
+<span class="font-headline font-semibold text-on-surface">Driving License</span>
+</div>
+<span class="text-xs font-label bg-secondary-container text-on-secondary-container px-2 py-1 rounded-full font-bold">VERIFIED</span>
+</div>
+<div class="flex gap-4">
+<div class="flex-1 aspect-[1.6/1] bg-surface-container-highest rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover opacity-60" data-alt="Blurred close up of a plastic driver identification card on a neutral grey background to represent a secure document" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHRnDx7cvJJeDI5C775CuA94L9fSmteYjx4zRO4XHhlTIyotlu4wh3PSp7kjknVQInRwPe6DeuekEsspIT1PlK8NzYq9a0LWUdaOrSOQuzB3ooTUWZqP62R03aw8WWUeS9U4hRvTsHhAhrICjKMtTpQxcAXuR_RVaKdNb50AFMhmq3hwCI2qMOOVzoCF2zfb3uCfP_iKaknoOH5EZEvUUrmcbrHGW91D1QoD07JWzY69ji7FFqbLcbO672fdpOzFvnhhe7gqHrM4Yi"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-[10px] font-label font-bold uppercase text-slate-600 bg-white/80 px-2 py-1 rounded">Front View</span>
+</div>
+</div>
+<div class="flex-1 aspect-[1.6/1] bg-surface-container-highest rounded-lg flex items-center justify-center border-2 border-dashed border-outline-variant">
+<span class="material-symbols-outlined text-outline" data-icon="add_a_photo">add_a_photo</span>
+</div>
+</div>
+</div>
+<!-- Aadhaar Card Upload -->
+<div class="bg-surface-container-low rounded-xl p-6 border-2 border-dashed border-outline-variant hover:border-secondary transition-colors group cursor-pointer">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="fingerprint">fingerprint</span>
+<span class="font-headline font-semibold text-on-surface">Aadhaar Card</span>
+</div>
+<span class="text-xs font-label bg-error-container text-on-error-container px-2 py-1 rounded-full font-bold">RE-UPLOAD NEEDED</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col items-center justify-center aspect-[1.6/1] bg-surface-container-highest rounded-lg">
+<span class="material-symbols-outlined text-secondary mb-2" data-icon="upload_file">upload_file</span>
+<span class="text-[10px] font-label font-bold uppercase text-slate-500">Upload Front</span>
+</div>
+<div class="flex flex-col items-center justify-center aspect-[1.6/1] bg-surface-container-highest rounded-lg">
+<span class="material-symbols-outlined text-secondary mb-2" data-icon="upload_file">upload_file</span>
+<span class="text-[10px] font-label font-bold uppercase text-slate-500">Upload Back</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Save Button (Fixed to bottom for high priority) -->
+<div class="fixed bottom-0 left-0 w-full p-6 bg-surface/80 backdrop-blur-md z-40">
+<button class="kinetic-gradient-btn w-full max-w-2xl mx-auto block h-14 rounded-full text-on-primary font-headline font-bold text-lg shadow-[0_8px_24px_rgba(20,184,166,0.3)] hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="save" style="font-variation-settings: 'FILL' 1;">save</span>
+                Save Changes
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Suppressed as per rules for Transactional/Edit screens, but visual placeholder shown if needed by layout context - here it is omitted for focus) -->
+</body></html>
